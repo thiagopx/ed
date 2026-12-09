@@ -1,0 +1,148 @@
+<div
+  style="font-family: 'Segoe UI', Tahoma, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 20px auto; border: 1px solid #dfe6e9; border-radius: 10px; background-color: #ffffff; padding: 25px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+  <div
+    style="border-bottom: 2px solid #1F6F8B; padding-bottom: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+    <h2 style="color: #2c3e50; margin: 0;">🛒 EP 11: Caixas do supermercado (5 pontos)</h2>
+    <span
+      style="background-color: #1F6F8B; color: white; padding: 5px 15px; font-size: 0.85em; font-weight: bold; border-radius: 5px;">Entrega:
+      14 de Dezembro</span>
+  </div>
+  <p><strong>O Cenário:</strong> Um supermercado tem <strong>3 caixas</strong>, e cada um
+    tem a sua <strong>fila</strong> de clientes. Para que nenhuma fila fique muito maior que
+    as outras, todo cliente que chega entra na fila <strong>mais curta</strong>. Quando um
+    caixa fecha, seus clientes são redistribuídos, um a um, entre os caixas que continuam
+    abertos. Você vai implementar o TAD <code>Queue</code> (uma fila encadeada) e um programa
+    que lê uma sequência de eventos e mostra, passo a passo, o que acontece em cada caixa.</p>
+  <h3 style="color: #1F6F8B; font-size: 1.1em; text-transform: uppercase; letter-spacing: 1px;">🧾 Os Três Eventos</h3>
+  <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+    <div style="flex: 1; background: #e8f3f7; padding: 10px; border-radius: 5px; border-left: 4px solid #1F6F8B;">
+      <strong><code>C senha</code></strong><br><small>chegada: o cliente com essa senha entra
+        na fila <strong>mais curta</strong> entre os caixas abertos; em caso de empate, vale o
+        caixa de <strong>menor número</strong></small></div>
+    <div style="flex: 1; background: #e8f3f7; padding: 10px; border-radius: 5px; border-left: 4px solid #1F6F8B;">
+      <strong><code>A</code></strong><br><small>atendimento: cada caixa aberto atende o
+        <strong>primeiro</strong> cliente da sua fila, que sai dela</small></div>
+    <div style="flex: 1; background: #e8f3f7; padding: 10px; border-radius: 5px; border-left: 4px solid #1F6F8B;">
+      <strong><code>F caixa</code></strong><br><small>fechamento: o caixa fecha, e os clientes
+        da sua fila, <strong>na ordem da fila</strong>, vão um a um para a fila mais curta dos
+        caixas abertos</small></div>
+  </div>
+  <p style="font-size: 0.9em; color: #777; margin-top: -10px;">Os eventos vêm de um arquivo
+    texto, um por linha. O arquivo só tem eventos válidos: nunca fecha um caixa já fechado nem
+    o último caixa aberto.</p>
+  <h3 style="color: #1F6F8B; font-size: 1.1em; text-transform: uppercase; letter-spacing: 1px;">📋 Requisitos Técnicos</h3>
+  <div style="background-color: #f9f9f9; padding: 15px; border-radius: 8px; border: 1px solid #eee;">
+    <ul style="margin: 0; padding-left: 20px;">
+      <li style="margin-bottom: 10px;"><strong>TAD <code>Queue</code>:</strong> em <code>queue.c</code>, defina
+        <code>struct queue_node</code> (a senha e o próximo nó) e <code>struct queue</code>
+        (primeiro nó, último nó e quantidade de clientes), e implemente as
+        <strong>5 funções</strong> de <code>queue.h</code>: <code>q_create</code>,
+        <code>q_enqueue</code>, <code>q_dequeue</code>, <code>q_size</code> e
+        <code>q_free</code>. <code>q_enqueue</code> e <code>q_dequeue</code> custam O(1), sem
+        percorrer a fila.</li>
+      <li style="margin-bottom: 10px;"><strong><code>main.c</code>:</strong> usa só as funções de <code>queue.h</code>. Guarda
+        uma <code>Queue</code> para cada um dos <code>CHECKOUTS</code> caixas (3) e uma marca
+        de aberto ou fechado para cada caixa.</li>
+      <li style="margin-bottom: 10px;"><strong>Fila mais curta:</strong> escreva uma função que devolve o caixa
+        <strong>aberto</strong> de menor fila (empate: menor número). Ela serve à chegada e ao
+        fechamento.</li>
+      <li style="margin-bottom: 10px;"><strong>Entrada:</strong> o <code>main.c</code> lê o arquivo
+        <code>events.txt</code>. Se ele não abrir, escreve uma mensagem em
+        <code>stderr</code> e termina com código 1.</li>
+      <li style="margin-bottom: 10px;"><strong>Saída</strong>, uma linha por ocorrência, exatamente neste formato:
+        <code>Cliente 101 -&gt; caixa 0</code> (chegada, e cada cliente redistribuído);
+        <code>Caixa 0 atende 101</code> ou <code>Caixa 2 sem clientes</code> (atendimento, só
+        dos caixas abertos); <code>Caixa 0 fechado</code> (fechamento, antes das linhas dos
+        clientes redistribuídos).</li>
+      <li style="margin-bottom: 10px;"><strong>Situação final:</strong> depois do último evento, imprime
+        <code>Situação final</code> e uma linha por caixa: <code>Caixa 0: fechado</code>,
+        <code>Caixa 1: vazio</code> ou, com clientes, as senhas do primeiro ao último, como em
+        <code>Caixa 1: 105 106</code>. A fila <strong>não pode perder</strong> nenhum cliente
+        por ser listada.</li>
+      <li style="margin-bottom: 10px;"><strong>Memória:</strong> o programa libera todas as filas no final, sem vazamento
+        (confira com <code>valgrind</code>).</li>
+    </ul>
+  </div>
+  <h3 style="color: #1F6F8B; font-size: 1.1em; text-transform: uppercase; letter-spacing: 1px; margin-top: 25px;">💻 Exemplo de Execução</h3>
+  <p style="font-size: 0.95em; color: #555; margin-bottom: 10px;">Com o
+    <code>events.txt</code> abaixo, que acompanha o código base:</p>
+  <pre
+    style="background: #2d3436; color: #dfe6e9; padding: 15px; border-radius: 8px; font-family: 'Courier New', monospace; font-size: 0.9em; overflow-x: auto;">C 101
+C 102
+C 103
+C 104
+C 105
+A
+F 0
+C 106
+A</pre>
+  <p style="font-size: 0.95em; color: #555; margin: 10px 0;">a saída é a seguinte. Repare que,
+    ao fechar o caixa 0, o cliente 104 vai para o caixa 2 (fila vazia), e que o 106 chega
+    quando os caixas 1 e 2 têm uma pessoa cada, e por isso vai para o de menor número.</p>
+  <pre
+    style="background: #2d3436; color: #dfe6e9; padding: 15px; border-radius: 8px; font-family: 'Courier New', monospace; font-size: 0.9em; overflow-x: auto;">$ make
+gcc -Wall -c main.c -o main.o
+gcc -Wall -c queue.c -o queue.o
+gcc -Wall -o checkout_ep main.o queue.o
+./checkout_ep
+Cliente 101 -> caixa 0
+Cliente 102 -> caixa 1
+Cliente 103 -> caixa 2
+Cliente 104 -> caixa 0
+Cliente 105 -> caixa 1
+Caixa 0 atende 101
+Caixa 1 atende 102
+Caixa 2 atende 103
+Caixa 0 fechado
+Cliente 104 -> caixa 2
+Cliente 106 -> caixa 1
+Caixa 1 atende 105
+Caixa 2 atende 104
+Situação final
+Caixa 0: fechado
+Caixa 1: 106
+Caixa 2: vazio</pre>
+  <h3 style="color: #1F6F8B; font-size: 1.1em; text-transform: uppercase; letter-spacing: 1px; margin-top: 25px;">🧩 Código Base</h3>
+  <p style="font-size: 0.95em; color: #555; margin-bottom: 10px;">A interface, o
+    <code>Makefile</code> e o arquivo de eventos já vêm prontos. Em <code>queue.c</code> e
+    <code>main.c</code> há só o esqueleto: as structs, o corpo das funções, a leitura e a
+    impressão são o exercício.</p>
+  <div style="margin: 20px 0;">
+    <a style="text-decoration: none; background: #1F6F8B; color: white; padding: 15px; border-radius: 8px; text-align: center; font-weight: bold; display: block; box-shadow: 0 2px 5px rgba(0,0,0,0.1);"
+      href="https://github.com/thiagopx/ed/tree/master/12_stack-and-queues/08_checkout_ep" target="_blank" rel="noopener noreferrer">
+      📂 Acessar Código Base no GitHub (12_stack-and-queues/08_checkout_ep)
+    </a>
+  </div>
+  <div style="background-color: #f9f9f9; padding: 15px; border-radius: 8px; border: 1px solid #eee;">
+    <p style="margin: 0 0 8px 0;"><strong>Os 5 arquivos do projeto:</strong></p>
+    <ul style="margin: 0; padding-left: 20px;">
+      <li><code>queue.h</code> (pronto): os tipos <code>QueueNode</code> e <code>Queue</code> e as assinaturas das 5 funções. É a <strong>única</strong> coisa que o <code>main.c</code> conhece da fila.</li>
+      <li><code>queue.c</code> (<strong>TODO</strong>): as structs e o corpo das funções.</li>
+      <li><code>main.c</code> (<strong>TODO</strong>): lê <code>events.txt</code>, trata os três eventos e imprime a saída.</li>
+      <li><code>Makefile</code> (pronto): compila <code>main.c</code> e <code>queue.c</code> (<code>make</code> compila e executa).</li>
+      <li><code>events.txt</code> (pronto): os eventos do "Exemplo de Execução" acima.</li>
+    </ul>
+  </div>
+  <div
+    style="margin-top: 25px; padding: 15px; background-color: #e8f8f0; border-left: 5px solid #27ae60; border-radius: 4px; font-size: 0.9em;">
+    <strong>Dica:</strong> guardar o <strong>último</strong> nó e a quantidade na struct deixa
+    <code>q_enqueue</code> e <code>q_size</code> imediatos. Em <code>q_dequeue</code>, quando a
+    fila esvazia, o último nó também deve voltar a <code>NULL</code>. Como o
+    <code>main.c</code> só usa <code>queue.h</code>, não há como olhar a fila sem retirar os
+    clientes: para listá-la, tire cada cliente com <code>q_dequeue</code> e coloque-o de volta
+    com <code>q_enqueue</code>, tantas vezes quanto o <code>q_size</code>, e a ordem se mantém.
+    Ao fechar um caixa, retire os clientes um a um da fila dele e use a função da fila mais
+    curta para cada um, que já enxerga o caixa fechado como indisponível.</div>
+  <h3 style="color: #1F6F8B; font-size: 1.1em; text-transform: uppercase; letter-spacing: 1px; margin-top: 25px;">📤 Como Entregar</h3>
+  <div style="background-color: #f9f9f9; padding: 15px; border-radius: 8px; border: 1px solid #eee;">
+    <p style="margin: 0 0 8px 0;">A entrega é <strong>só o link de um repositório no GitHub</strong>,
+      colado na caixa de texto da tarefa no AVA, até <strong>segunda-feira, 14 de dezembro, às 23h59</strong>.
+      Não há envio de arquivos.</p>
+    <ul style="margin: 0; padding-left: 20px;">
+      <li>O repositório tem que ser <strong>público</strong> (sem acesso, não há como corrigir).</li>
+      <li>Os arquivos ficam na <strong>raiz</strong> do repositório, com os nomes do código base: os 5 listados acima.</li>
+      <li>Vale o <strong>último commit até 14/12, 23h59</strong>; commits posteriores são ignorados.</li>
+    </ul>
+  </div>
+</div>
+<p style="font-size: 0.8em; color: #6b7280;">Material v2026.2</p>
